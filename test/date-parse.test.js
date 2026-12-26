@@ -97,6 +97,9 @@ describe('parse-date', function () {
       '2020-03-01T00:30:00+05:00': Date.UTC(2020, 1, 29, 19, 30),
       '2020-02-29T23:30:00-05:00': Date.UTC(2020, 2, 1, 4, 30),
       '2020/02/29': new Date(2020, 1, 29).getTime(),
+      // Date reads these numbers in another order
+      '0012/02/30': new Date(2030, 11, 2).getTime(),
+      'April 38 0018': new Date(2038, 3, 18).getTime(),
       'Feb 29 2020': new Date(2020, 1, 29).getTime(),
       'Sat, 29 Feb 2020 10:00:00 GMT': Date.UTC(2020, 1, 29, 10),
       'Tue Jun 07 2016 14:36:29 GMT-0700 (PDT)': Date.UTC(2016, 5, 7, 21, 36, 29)

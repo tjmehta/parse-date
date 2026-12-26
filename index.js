@@ -1,18 +1,17 @@
 var assert = require('assert')
 
-var exists = require('101/exists')
+var silent = require('./silent')
 
 module.exports = parse
 
 /**
  * parse date from literal
  * @param  {*} val
- * @throws {TypeError} If `val` is not a valid date
- * @return {Date}     [description]
+ * @throws {AssertionError} If `val` is not a valid date
+ * @return {Date}
  */
 function parse (val) {
-  assert(exists(val), 'Invalid date: ' + val)
-  var date = new Date(val)
-  assert(!isNaN(date.valueOf()), 'Invalid date: ' + val)
+  var date = silent(val)
+  assert(date !== null, 'Invalid date: ' + val)
   return date
 }
